@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Scan to Doc</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📄</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+  </div>
+
+  <main class="app">
+    <header class="app-header">
+      <div class="logo">📄</div>
+      <h1>Scan to Doc</h1>
+      <p class="subtitle">Turn photos of documents into an editable Word file</p>
+    </header>
+
+    <ol class="stepper" id="stepper">
+      <li class="step" data-step="add">
+        <span class="step-dot"><span class="step-num">1</span><span class="step-check">✓</span></span>
+        <span class="step-label">Add photos</span>
+      </li>
+      <li class="step" data-step="convert">
+        <span class="step-dot"><span class="step-num">2</span><span class="step-check">✓</span></span>
+        <span class="step-label">Convert</span>
+      </li>
+      <li class="step" data-step="download">
+        <span class="step-dot"><span class="step-num">3</span><span class="step-check">✓</span></span>
+        <span class="step-label">Download</span>
+      </li>
+    </ol>
+
+    <section class="card picker-card">
+      <div class="picker-buttons">
+        <label class="big-button primary" for="fileInput">
+          <span class="icon">🖼️</span>
+          <span>Choose Images</span>
+        </label>
+        <input id="fileInput" type="file" accept="image/*" multiple hidden />
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-empty" id="dropzoneEmpty">
+          <span class="dropzone-icon">🗂️</span>
+          <p class="hint">No images selected yet</p>
+          <p class="dropzone-subhint">Drag &amp; drop images here, or use the buttons above</p>
+        </div>
+
+        <div class="thumbnails-header hidden" id="thumbnailsHeader">
+          <p class="hint" id="selectionHint">0 images selected</p>
+          <button type="button" class="text-button" id="clearAllBtn">Clear all</button>
+        </div>
+
+        <div class="thumbnails" id="thumbnails"></div>
+      </div>
+    </section>
+
+    <section class="card action-card">
+      <label class="language-picker" for="languageSelect">
+        <span class="language-picker-label">
+          <span class="icon">🌐</span>
+          <span>Translate to</span>
+        </span>
+        <select id="languageSelect">
+          <option value="">Original text (no translation)</option>
+        </select>
+      </label>
+
+      <button id="convertBtn" class="big-button primary big-button-cta" disabled>
+        <span class="icon">✨</span>
+        <span>Convert to Word</span>
+      </button>
+
+      <div id="loadingState" class="loading-state hidden">
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <p class="loading-message" id="loadingMessage">Reading your images&hellip;</p>
+      </div>
+
+      <div id="errorState" class="error-state hidden" role="alert">
+        <span class="state-icon">⚠️</span>
+        <p id="errorMessage"></p>
+        <button id="dismissErrorBtn" class="text-button">Dismiss</button>
+      </div>
+
+      <div id="resultState" class="result-state hidden">
+        <span class="state-icon success-check">✓</span>
+        <p>Your document is ready!</p>
+
+        <div class="text-preview" id="textPreview" aria-label="Extracted text preview"></div>
+
+        <button id="retryTranslationBtn" class="text-button hidden">
+          🔄 Translation looks off? Try again
+        </button>
+        <p id="retryStatus" class="retry-status hidden"></p>
+
+        <button id="downloadBtn" class="big-button primary">
+          <span class="icon">⬇️</span>
+          <span>Download .docx</span>
+        </button>
+        <button id="startOverBtn" class="text-button">Convert more images</button>
+      </div>
+    </section>
+
+    <p class="footer-note">🔒 Everything happens on this device — your images are never uploaded anywhere else.</p>
+  </main>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
